@@ -11,7 +11,7 @@ public class DBConnection {
             "jdbc:mysql://localhost:3306/InternetCafeManagementSystem_db";
 
     private static final String USERNAME = "root";
-    private static final String PASSWORD = "";
+    private static final String PASSWORD = "Vicente123!";
 
     // Prevent object creation
     private DBConnection() {

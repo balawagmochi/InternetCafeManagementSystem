@@ -18,14 +18,12 @@ import javax.swing.JPanel;
 public class DashboardFrame extends JFrame {
 
     public DashboardFrame(String username) {
-
         setTitle("ICMS - Internet Cafe Management System");
         setSize(1000, 650);
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setLocationRelativeTo(null);
         setLayout(new BorderLayout());
 
-        // TOP HEADER
         JPanel header = new JPanel(new BorderLayout());
         header.setBackground(new Color(30, 45, 65));
         header.setBorder(BorderFactory.createEmptyBorder(20, 25, 20, 25));
@@ -41,39 +39,27 @@ public class DashboardFrame extends JFrame {
         header.add(title, BorderLayout.WEST);
         header.add(welcome, BorderLayout.EAST);
 
-        // SIDEBAR
         JPanel sidebar = new JPanel();
         sidebar.setLayout(new GridLayout(7, 1, 5, 10));
         sidebar.setBackground(new Color(40, 55, 75));
         sidebar.setBorder(BorderFactory.createEmptyBorder(20, 10, 20, 10));
 
         String[] menuItems = {
-            "Dashboard",
-            "Computer Units",
-            "Customers",
-            "Sessions",
-            "Billing",
-            "Reports",
-            "Logout"
+            "Dashboard", "Computer Units", "Customers", "Sessions",
+            "Billing", "Reports", "Logout"
         };
 
         for (String item : menuItems) {
-
             JButton button = new JButton(item);
             button.setFont(new Font("Arial", Font.BOLD, 14));
             button.setFocusPainted(false);
-
             sidebar.add(button);
 
             button.addActionListener(e -> {
-
                 if (item.equals("Logout")) {
-
                     int choice = JOptionPane.showConfirmDialog(
-                        this,
-                        "Are you sure you want to logout?",
-                        "Confirm Logout",
-                        JOptionPane.YES_NO_OPTION
+                        this, "Are you sure you want to logout?",
+                        "Confirm Logout", JOptionPane.YES_NO_OPTION
                     );
 
                     if (choice == JOptionPane.YES_OPTION) {
@@ -82,30 +68,26 @@ public class DashboardFrame extends JFrame {
                     }
 
                 } else if (item.equals("Dashboard")) {
-
                     showDashboard();
 
-                } else {
+                } else if (item.equals("Sessions")) {
+                    new SessionFrame().setVisible(true);
 
+                } else {
                     JOptionPane.showMessageDialog(
-                        this,
-                        item + " module will be integrated soon.",
-                        "ICMS",
-                        JOptionPane.INFORMATION_MESSAGE
+                        this, item + " module will be integrated soon.",
+                        "ICMS", JOptionPane.INFORMATION_MESSAGE
                     );
                 }
             });
         }
 
-        // MAIN CONTENT
         add(header, BorderLayout.NORTH);
         add(sidebar, BorderLayout.WEST);
-
         showDashboard();
     }
 
     private void showDashboard() {
-
         JPanel content = new JPanel(new GridBagLayout());
         content.setBackground(new Color(240, 244, 248));
 
@@ -118,19 +100,19 @@ public class DashboardFrame extends JFrame {
         );
 
         message.setFont(new Font("Arial", Font.PLAIN, 18));
-
         content.add(message);
 
-        // Remove previous content from CENTER
-        BorderLayout layout = (BorderLayout) getContentPane().getLayout();
-        Component oldContent = layout.getLayoutComponent(BorderLayout.CENTER);
+        BorderLayout layout =
+            (BorderLayout) getContentPane().getLayout();
+
+        Component oldContent =
+            layout.getLayoutComponent(BorderLayout.CENTER);
 
         if (oldContent != null) {
             remove(oldContent);
         }
 
         add(content, BorderLayout.CENTER);
-
         revalidate();
         repaint();
     }

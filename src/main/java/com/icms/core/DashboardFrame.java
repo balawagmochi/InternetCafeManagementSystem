@@ -16,6 +16,7 @@ import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 
 import com.icms.computers.ComputerPanel;
+import com.icms.customers.CustomerPanel;
 
 public class DashboardFrame extends JFrame {
 
@@ -30,9 +31,13 @@ public class DashboardFrame extends JFrame {
         // TOP HEADER
         JPanel header = new JPanel(new BorderLayout());
         header.setBackground(new Color(30, 45, 65));
-        header.setBorder(BorderFactory.createEmptyBorder(20, 25, 20, 25));
+        header.setBorder(
+            BorderFactory.createEmptyBorder(20, 25, 20, 25)
+        );
 
-        JLabel title = new JLabel("INTERNET CAFE MANAGEMENT SYSTEM");
+        JLabel title = new JLabel(
+            "INTERNET CAFE MANAGEMENT SYSTEM"
+        );
         title.setForeground(Color.WHITE);
         title.setFont(new Font("Arial", Font.BOLD, 22));
 
@@ -47,7 +52,9 @@ public class DashboardFrame extends JFrame {
         JPanel sidebar = new JPanel();
         sidebar.setLayout(new GridLayout(7, 1, 5, 10));
         sidebar.setBackground(new Color(40, 55, 75));
-        sidebar.setBorder(BorderFactory.createEmptyBorder(20, 10, 20, 10));
+        sidebar.setBorder(
+            BorderFactory.createEmptyBorder(20, 10, 20, 10)
+        );
 
         String[] menuItems = {
             "Dashboard",
@@ -91,6 +98,10 @@ public class DashboardFrame extends JFrame {
 
                     showContent(new ComputerPanel());
 
+                } else if (item.equals("Customers")) {
+
+                    showContent(new CustomerPanel());
+
                 } else {
 
                     JOptionPane.showMessageDialog(
@@ -133,10 +144,9 @@ public class DashboardFrame extends JFrame {
     // DISPLAY SELECTED MODULE
     private void showContent(Component content) {
 
-        BorderLayout layout = (BorderLayout) getContentPane().getLayout();
-
         Component oldContent =
-            layout.getLayoutComponent(BorderLayout.CENTER);
+            ((BorderLayout) getContentPane().getLayout())
+                .getLayoutComponent(BorderLayout.CENTER);
 
         if (oldContent != null) {
             remove(oldContent);

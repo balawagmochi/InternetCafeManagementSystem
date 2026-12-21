@@ -1,8 +1,20 @@
 
 package com.icms.core;
 
-import javax.swing.*;
-import java.awt.*;
+import java.awt.Color;
+import java.awt.Font;
+import java.awt.GridBagLayout;
+import java.awt.GridLayout;
+
+import javax.swing.BorderFactory;
+import javax.swing.JButton;
+import javax.swing.JFrame;
+import javax.swing.JLabel;
+import javax.swing.JPanel;
+import javax.swing.JPasswordField;
+import javax.swing.JTextField;
+import javax.swing.SwingConstants;
+import javax.swing.SwingUtilities;
 
 public class LoginFrame extends JFrame {
 
@@ -72,24 +84,23 @@ public class LoginFrame extends JFrame {
         String password = new String(passwordField.getPassword());
 
         if (username.isEmpty() || password.isEmpty()) {
-            JOptionPane.showMessageDialog(
+
+            CustomDialog.showWarning(
                     this,
-                    "Please enter your username and password.",
                     "Missing Information",
-                    JOptionPane.WARNING_MESSAGE
+                    "Please enter your username and password."
             );
+
             return;
         }
 
         if (AuthService.login(username, password)) {
 
-            JOptionPane.showMessageDialog(
+            CustomDialog.showSuccess(
                     this,
-                    "Login successful!",
-                    "Welcome",
-                    JOptionPane.INFORMATION_MESSAGE
+                    "Login Successful",
+                    "Welcome back! You have successfully logged in."
             );
-
             dispose();
 
             SwingUtilities.invokeLater(() -> {
@@ -98,11 +109,10 @@ public class LoginFrame extends JFrame {
 
         } else {
 
-            JOptionPane.showMessageDialog(
+            CustomDialog.showError(
                     this,
-                    "Invalid username or password.",
                     "Login Failed",
-                    JOptionPane.ERROR_MESSAGE
+                    "Invalid username or password. Please try again."
             );
 
             passwordField.setText("");

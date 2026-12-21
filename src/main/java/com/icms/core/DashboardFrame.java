@@ -15,15 +15,19 @@ import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 
+import com.icms.billing.BillingPanel;
+import com.icms.billing.PaymentHistoryPanel;
 import com.icms.computers.ComputerPanel;
 import com.icms.customers.CustomerPanel;
+import com.icms.reports.DailyReportPanel;
 
 public class DashboardFrame extends JFrame {
 
     public DashboardFrame(String username) {
 
         setTitle("ICMS - Internet Cafe Management System");
-        setSize(1000, 650);
+        setSize(1100, 700);
+        setMinimumSize(new java.awt.Dimension(900, 600));
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setLocationRelativeTo(null);
         setLayout(new BorderLayout());
@@ -49,67 +53,86 @@ public class DashboardFrame extends JFrame {
         header.add(welcome, BorderLayout.EAST);
 
         // SIDEBAR
-        JPanel sidebar = new JPanel();
-        sidebar.setLayout(new GridLayout(7, 1, 5, 10));
-        sidebar.setBackground(new Color(40, 55, 75));
-        sidebar.setBorder(
-            BorderFactory.createEmptyBorder(20, 10, 20, 10)
-        );
-
         String[] menuItems = {
             "Dashboard",
             "Computer Units",
             "Customers",
             "Sessions",
             "Billing",
-            "Reports",
+            "Payment History",
+            "Daily Sales Reports",
             "Logout"
         };
+
+        JPanel sidebar = new JPanel();
+        sidebar.setLayout(
+            new GridLayout(menuItems.length, 1, 5, 10)
+        );
+        sidebar.setBackground(new Color(40, 55, 75));
+        sidebar.setBorder(
+            BorderFactory.createEmptyBorder(20, 10, 20, 10)
+        );
 
         for (String item : menuItems) {
 
             JButton button = new JButton(item);
-            button.setFont(new Font("Arial", Font.BOLD, 14));
+            button.setFont(new Font("Arial", Font.BOLD, 13));
             button.setFocusPainted(false);
 
             sidebar.add(button);
 
             button.addActionListener(e -> {
 
-                if (item.equals("Logout")) {
+                switch (item) {
 
-                    int choice = JOptionPane.showConfirmDialog(
-                        this,
-                        "Are you sure you want to logout?",
-                        "Confirm Logout",
-                        JOptionPane.YES_NO_OPTION
-                    );
+                    case "Dashboard":
+                        showDashboard();
+                        break;
 
-                    if (choice == JOptionPane.YES_OPTION) {
-                        dispose();
-                        new LoginFrame().setVisible(true);
-                    }
+                    case "Computer Units":
+                        showContent(new ComputerPanel());
+                        break;
 
-                } else if (item.equals("Dashboard")) {
+                    case "Customers":
+                        showContent(new CustomerPanel());
+                        break;
 
-                    showDashboard();
+                    case "Billing":
+                        showContent(new BillingPanel());
+                        break;
 
-                } else if (item.equals("Computer Units")) {
+                    case "Payment History":
+                        showContent(new PaymentHistoryPanel());
+                        break;
 
-                    showContent(new ComputerPanel());
+                    case "Daily Sales Reports":
+                        showContent(new DailyReportPanel());
+                        break;
 
-                } else if (item.equals("Customers")) {
+                    case "Sessions":
+                        JOptionPane.showMessageDialog(
+                            this,
+                            "Sessions module is not yet integrated.",
+                            "ICMS",
+                            JOptionPane.INFORMATION_MESSAGE
+                        );
+                        break;
 
-                    showContent(new CustomerPanel());
+                    case "Logout":
 
-                } else {
+                        int choice = JOptionPane.showConfirmDialog(
+                            this,
+                            "Are you sure you want to logout?",
+                            "Confirm Logout",
+                            JOptionPane.YES_NO_OPTION
+                        );
 
-                    JOptionPane.showMessageDialog(
-                        this,
-                        item + " module will be integrated soon.",
-                        "ICMS",
-                        JOptionPane.INFORMATION_MESSAGE
-                    );
+                        if (choice == JOptionPane.YES_OPTION) {
+                            dispose();
+                            new LoginFrame().setVisible(true);
+                        }
+
+                        break;
                 }
             });
         }

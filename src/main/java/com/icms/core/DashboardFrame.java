@@ -20,6 +20,7 @@ import com.icms.billing.PaymentHistoryPanel;
 import com.icms.computers.ComputerPanel;
 import com.icms.customers.CustomerPanel;
 import com.icms.reports.DailyReportPanel;
+import com.icms.sessions.SessionPanel;
 
 public class DashboardFrame extends JFrame {
 
@@ -97,6 +98,10 @@ public class DashboardFrame extends JFrame {
                         showContent(new CustomerPanel());
                         break;
 
+                    case "Sessions":
+                        showContent(new SessionPanel());
+                        break;
+
                     case "Billing":
                         showContent(new BillingPanel());
                         break;
@@ -107,15 +112,6 @@ public class DashboardFrame extends JFrame {
 
                     case "Daily Sales Reports":
                         showContent(new DailyReportPanel());
-                        break;
-
-                    case "Sessions":
-                        JOptionPane.showMessageDialog(
-                            this,
-                            "Sessions module is not yet integrated.",
-                            "ICMS",
-                            JOptionPane.INFORMATION_MESSAGE
-                        );
                         break;
 
                     case "Logout":

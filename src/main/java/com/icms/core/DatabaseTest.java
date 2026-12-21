@@ -4,10 +4,11 @@ package com.icms.core;
 public class DatabaseTest {
 
     public static void main(String[] args) {
+
         if (DBConnection.testConnection()) {
-            System.out.println("Database connected successfully!");
+            System.out.println("DATABASE CONNECTION SUCCESSFUL!");
         } else {
-            System.out.println("Database connection failed!");
+            System.out.println("DATABASE CONNECTION FAILED!");
         }
     }
 }

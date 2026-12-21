@@ -15,6 +15,8 @@ import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 
+import com.icms.computers.ComputerPanel;
+
 public class DashboardFrame extends JFrame {
 
     public DashboardFrame(String username) {
@@ -85,6 +87,10 @@ public class DashboardFrame extends JFrame {
 
                     showDashboard();
 
+                } else if (item.equals("Computer Units")) {
+
+                    showContent(new ComputerPanel());
+
                 } else {
 
                     JOptionPane.showMessageDialog(
@@ -97,13 +103,13 @@ public class DashboardFrame extends JFrame {
             });
         }
 
-        // MAIN CONTENT
         add(header, BorderLayout.NORTH);
         add(sidebar, BorderLayout.WEST);
 
         showDashboard();
     }
 
+    // DISPLAY DASHBOARD HOME
     private void showDashboard() {
 
         JPanel content = new JPanel(new GridBagLayout());
@@ -121,9 +127,16 @@ public class DashboardFrame extends JFrame {
 
         content.add(message);
 
-        // Remove previous content from CENTER
+        showContent(content);
+    }
+
+    // DISPLAY SELECTED MODULE
+    private void showContent(Component content) {
+
         BorderLayout layout = (BorderLayout) getContentPane().getLayout();
-        Component oldContent = layout.getLayoutComponent(BorderLayout.CENTER);
+
+        Component oldContent =
+            layout.getLayoutComponent(BorderLayout.CENTER);
 
         if (oldContent != null) {
             remove(oldContent);
